@@ -3,6 +3,7 @@ using ClinicManagementSystem.Profiles;
 using ClinicManagementSystem.Repositories;
 using ClinicManagmentSystem.Context;
 using ClinicManagmentSystem.Repo.Classes;
+using ClinicManagmentSystem.Repo.InterFace;
 using ClinicManagmentSystem.Services.Classes;
 using ClinicManagmentSystem.Services.InterFace;
 using Microsoft.EntityFrameworkCore;
@@ -16,15 +17,17 @@ builder.Services.AddControllers();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped(typeof(IGenericRepository<,>), typeof(GenericRepository<,>));
 builder.Services.AddScoped<IClinicService, ClinicService>();
+builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
+builder.Services.AddScoped<IDoctorService, DoctorService>();
 
 builder.Services.AddAutoMapper(config =>
 {
-    config.AddProfile( new MappingProfile());
+    config.AddProfile(new MappingProfile());
 });
 builder.Services.AddDbContext<ClinicDbContext>(confing =>
 {
     confing.UseSqlServer(
-        
+
         builder.Configuration.GetConnectionString("DefaultConnection")
         );
 }

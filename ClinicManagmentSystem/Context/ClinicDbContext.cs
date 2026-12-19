@@ -16,6 +16,7 @@ namespace ClinicManagmentSystem.Context
 
         ///Dbset
         public DbSet<Clinic> Clinics { get; set; }
+        public DbSet<Doctor> Doctor { get; set; }
 
     }
 }

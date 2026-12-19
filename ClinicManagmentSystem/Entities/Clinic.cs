@@ -8,5 +8,8 @@
         public string Location { get; set; } 
         public string Phone { get; set; }
         public bool IsActive { get; set; } = true;
+
+        //relation
+        public ICollection<Doctor> Doctors { get; set; } = new List<Doctor>();
     }
 }
